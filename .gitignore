@@ -1,4 +1,4 @@
-src/environment/environment.ts
+src/environments/environment.ts
 .env
 
 # Compiled output
