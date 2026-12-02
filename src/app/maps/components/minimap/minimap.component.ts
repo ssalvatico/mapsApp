@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-minimap',
+  selector: 'maps-minimap',
   standalone: false,
-  template: `<p>minimap works!</p>`,
+  templateUrl: './minimap.component.html',
   styles: `
     :host {
       display: block;

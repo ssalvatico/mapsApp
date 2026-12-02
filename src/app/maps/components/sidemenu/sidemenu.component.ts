@@ -1,13 +1,33 @@
 import { Component } from '@angular/core';
 
+interface MenuItem {
+  name: string,
+  route:string,
+}
+
+
 @Component({
-  selector: 'app-sidemenu',
+  selector: 'maps-sidemenu',
   standalone: false,
-  template: `<p>sidemenu works!</p>`,
+  templateUrl: './sidemenu.component.html',
   styles: `
-    :host {
+  :host {
     display: block;
   }
+
+  li {
+    cursor: pointer;
+    transition: 0.3s all;
+  }
+
 `,
 })
-export class SidemenuComponent {}
+export class SidemenuComponent {
+
+  public menuItems:MenuItem[] = [
+    { route: '/maps/fullscreen', name: 'fullscreen' },
+    { route: '/maps/properties', name: 'properties' },
+    { route: '/maps/markers', name: 'markers' },
+    { route: '/maps/zoom-range', name: 'zoom-range' },
+  ];
+}
