@@ -13,6 +13,8 @@
             min="2"
             max="18"
             [value]="currentZoom()"
+            (input)="zoomBar(zoomInput.value)"
+            #zoomInput
         >
         <button
             class="btn btn-primary"
@@ -24,6 +26,6 @@
     <span class="form-label">
         Zoom: {{ currentZoom() | number:'2.2-2'}}
         <br>
-        lng,lat: algo
+        Longitud: {{ long() | number:'3.3-3' }} | Latitud {{ lat() | number:'3.3-3' }}
     </span>
 </div>
