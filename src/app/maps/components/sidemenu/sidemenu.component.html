@@ -6,7 +6,9 @@
             routerLinkActive="active"
             (click)="selectedTag = menuItem.name"
             [style.cursor]="(selectedTag !== menuItem.name) ? 'pointer' : 'default'"
-        >{{ menuItem.name }}
+        >
+            <i [ngClass]="menuItem.icon"> </i>
+            {{ menuItem.name | titlecase }}
         </li>
     }
 </ul>

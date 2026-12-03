@@ -8,7 +8,7 @@
         (click)="goTo00()"
     > 0° : 0°
     </li>
-    @for (colorAndMarker of currentMarkers; track $index) {
+    @for (colorAndMarker of currentMarkers(); track $index) {
         <li
             class="list-group-item marker-list-item d-flex align-items-center"
             [ngStyle]="{ 'background-color': colorAndMarker.color }"

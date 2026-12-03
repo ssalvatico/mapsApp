@@ -21,7 +21,8 @@ export class MarkersPageComponent {
 
   @ViewChild('map') divMap?:ElementRef;
 
-  public currentMarkers: MarkerAndColor[] = [];
+  private _currentMarkers = signal<MarkerAndColor[]>([]);
+  public currentMarkers = this._currentMarkers.asReadonly();
 
   private initialLngLat = [14.387, 49.243];
 
@@ -68,7 +69,7 @@ export class MarkersPageComponent {
       .setLngLat( lngLat )
       .addTo( this.map );
     
-    this.currentMarkers.push({ color, marker });
+    this._currentMarkers.update(list => [...list, { color, marker }]);
     this.saveToLocalStorage();
 
     marker.on('dragend', () => {
@@ -78,8 +79,8 @@ export class MarkersPageComponent {
 
   deleteMarker(index:number, event:any): void{
     event.stopPropagation();
-    this.currentMarkers[index].marker.remove();
-    this.currentMarkers.splice(index, 1);
+    this._currentMarkers()[index].marker.remove();
+    this._currentMarkers.update(list => list.filter((_, i) => i !== index));
     this.saveToLocalStorage()
   }
 
@@ -106,7 +107,7 @@ export class MarkersPageComponent {
   }
 
   saveToLocalStorage(){
-    const plainMarkers: PlainMarker[] = this.currentMarkers.map( ({color, marker}) => {
+    const plainMarkers: PlainMarker[] = this.currentMarkers().map( ({color, marker}) => {
       return {
         color,
         lngLat: marker.getLngLat().toArray(),

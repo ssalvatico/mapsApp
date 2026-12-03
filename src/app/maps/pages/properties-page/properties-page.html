@@ -1,1 +1,37 @@
-<p>properties-page works!</p>
+<div class="row mt-3">
+    <div class="col-2"></div>
+    
+
+    <div class="col">
+        Listado de propiedades
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-2"></div>
+        
+        <div class="col">
+            <div class="row">
+
+                <!-- Casas -->
+                @for (house of houses; track $index){
+                    <div class="col-4 mb-2">
+                        <div class="card prueba">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <i class="bi bi-geo"></i>
+                                    {{ house.title }}
+                                </h6>
+                                <!-- <img src="" alt="(img not found)" class="card-img-top"> -->
+                                 <maps-minimap [lngLat]="house.lngLat"></maps-minimap>
+                                <small class="card-text">{{ house.description }}</small>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+
+    </div>
+</div>
