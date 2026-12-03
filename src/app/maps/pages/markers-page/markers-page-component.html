@@ -1,1 +1,33 @@
-<p>markers-page-component works!</p>
+<div id="map" #map>
+    <div class="crosshair">+</div>
+</div>
+
+<ul class="list-group marker-list">
+    <li 
+        class="list-group-item text-center"
+        (click)="goTo00()"
+    > 0° : 0°
+    </li>
+    @for (colorAndMarker of currentMarkers; track $index) {
+        <li
+            class="list-group-item marker-list-item d-flex align-items-center"
+            [ngStyle]="{ 'background-color': colorAndMarker.color }"
+            [style.color]="getTextColor(colorAndMarker.color)"
+            (click)="flyTo(colorAndMarker.marker)"
+        >
+            Marker {{ $index + 1 }}
+            <button
+                class="btn delete-marker ms-auto"
+                (click)="deleteMarker($index, $event)"
+                [style.color]="getTextColor(colorAndMarker.color)"
+            >x</button>
+        </li>
+    }
+</ul>
+
+
+<button
+    class="btn btn-primary btn-add-marker"
+    (click)="createMarker()"
+>Agregar marcador
+</button>

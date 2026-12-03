@@ -4,6 +4,8 @@
             class="list-group-item"
             [routerLink]="menuItem.route"
             routerLinkActive="active"
+            (click)="selectedTag = menuItem.name"
+            [style.cursor]="(selectedTag !== menuItem.name) ? 'pointer' : 'default'"
         >{{ menuItem.name }}
         </li>
     }

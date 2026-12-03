@@ -4,7 +4,6 @@ import { Map } from 'mapbox-gl/esm';
 
 @Component({
   standalone: false,
-  styleUrl: './full-screen-page.css',
   templateUrl: './full-screen-page.html',
 })
 export class FullScreenPageComponent implements AfterViewInit {

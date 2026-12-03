@@ -1,18 +1,17 @@
-import { AfterViewInit, Component, ElementRef, signal, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, signal, ViewChild } from '@angular/core';
 import { env } from '../../../../environments/environment';
 import { LngLat, Map } from 'mapbox-gl/esm';
 
 @Component({
   standalone: false,
-  styleUrl: './zoom-range-page.css',
   templateUrl: './zoom-range-page.html',
 })
-export class ZoomRangePageComponent implements AfterViewInit {
+export class ZoomRangePageComponent implements AfterViewInit, OnDestroy {
 
   @ViewChild('map') divMap?:ElementRef;
 //public divMap?:ElementRef
 
-  private initialLngLat = [-67.805, -35.748];
+  private initialLngLat = [14.387, 49.243];
 
   private _long = signal<number>(this.initialLngLat[0]);
   private _lat = signal<number>(this.initialLngLat[1]);
@@ -22,7 +21,7 @@ export class ZoomRangePageComponent implements AfterViewInit {
   
   public map?:Map;
   public currentZoom = signal<number>(5);
-  public currentLngLat:LngLat = new LngLat(-58.37, -34.61);
+  public currentLngLat:LngLat = new LngLat(this.initialLngLat[0], this.initialLngLat[1]);
   
   ngAfterViewInit(): void {
 
@@ -70,4 +69,7 @@ export class ZoomRangePageComponent implements AfterViewInit {
     this.map!.zoomTo(num);
   }
 
+  ngOnDestroy(): void {
+    this.map?.remove();
+  }
 }

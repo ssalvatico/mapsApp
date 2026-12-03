@@ -15,14 +15,11 @@ interface MenuItem {
     display: block;
   }
 
-  li {
-    cursor: pointer;
-    transition: 0.3s all;
-  }
-
 `,
 })
 export class SidemenuComponent {
+
+  public selectedTag:string = 'fullscreen';
 
   public menuItems:MenuItem[] = [
     { route: '/maps/fullscreen', name: 'fullscreen' },

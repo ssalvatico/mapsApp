@@ -1,1 +1,66 @@
-/* You can add global styles to this file, and also import other style files */
+#map {
+    width: 100vw;
+    height: 100vh;
+}
+
+.marker-list {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+    color: #494747;
+    font-size: 20px;
+}
+
+.btn-add-marker {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+}
+
+.list-group-item:hover {
+    background-color: lightskyblue;
+    border-color: lightskyblue;
+    transform: translate(-2px, -2px);
+    transition: 0.3s;
+    box-shadow: 2px 2px 2px 2px;
+}
+
+.marker-list-item:hover{
+    border-color: black;
+    transform: translate(-1px, -1px);
+    transition: 0.3s;
+}
+
+.delete-marker {
+    display: none;
+}
+
+.marker-list-item:hover .delete-marker {
+    display: contents;
+}
+
+.floating-range {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 999;
+    width: 500px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.1);
+}
+
+.floating-content {
+    display: flex;
+    align-items: center;
+}
