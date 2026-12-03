@@ -8,6 +8,11 @@ interface MarkerAndColor {
   marker: Marker,
 }
 
+interface PlainMarker {
+  color:string,
+  lngLat: [number, number],
+}
+
 @Component({
   standalone: false,
   templateUrl: './markers-page-component.html',
@@ -41,6 +46,7 @@ export class MarkersPageComponent {
       center: this.currentLngLat,
       zoom: this.currentZoom(),
     });
+    this.readFromLocalStorage();
   }
 
 
@@ -63,12 +69,18 @@ export class MarkersPageComponent {
       .addTo( this.map );
     
     this.currentMarkers.push({ color, marker });
+    this.saveToLocalStorage();
+
+    marker.on('dragend', () => {
+      this.saveToLocalStorage();
+    })
   }
 
   deleteMarker(index:number, event:any): void{
     event.stopPropagation();
     this.currentMarkers[index].marker.remove();
     this.currentMarkers.splice(index, 1);
+    this.saveToLocalStorage()
   }
 
   flyTo(marker:Marker){
@@ -91,6 +103,27 @@ export class MarkersPageComponent {
 
     const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
     return brightness < 0.5 ? '#fff' : '#000';
+  }
+
+  saveToLocalStorage(){
+    const plainMarkers: PlainMarker[] = this.currentMarkers.map( ({color, marker}) => {
+      return {
+        color,
+        lngLat: marker.getLngLat().toArray(),
+      };
+    });
+
+    localStorage.setItem('plainMarkers', JSON.stringify(plainMarkers));
+  }
+
+  readFromLocalStorage(){
+    const plainMarkersString:string = localStorage.getItem('plainMarkers') ?? '[]';
+    //! Tiparlo como PlainMarker[] es inseguro, porque es una interfaz, podria tener propiedades de más o de menos
+    const plainMarkers:PlainMarker[] = JSON.parse(plainMarkersString);
+    plainMarkers.forEach( ({color, lngLat:[lng, lat]}) => {
+      const coords = new LngLat(lng, lat);
+      this.addMarker(coords, color);
+    });
   }
   
 }
