@@ -8,6 +8,7 @@ import { MinimapComponent } from './components/minimap/minimap.component';
 import { PropertiesPageComponent } from './pages/properties-page/properties-page.component';
 import { SidemenuComponent } from './components/sidemenu/sidemenu.component';
 import { ZoomRangePageComponent } from './pages/zoom-range-page/zoom-range-page.component';
+import { CounterAloneComponent } from '../alone/components/counter/counter-alone.component';
 
 @NgModule({
   declarations: [
@@ -19,6 +20,6 @@ import { ZoomRangePageComponent } from './pages/zoom-range-page/zoom-range-page.
     SidemenuComponent,
     ZoomRangePageComponent,
   ],
-  imports: [CommonModule, MapsRoutingModule],
+  imports: [CommonModule, MapsRoutingModule, CounterAloneComponent],
 })
 export class MapsModule {}

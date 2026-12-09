@@ -42,5 +42,10 @@ export class SidemenuComponent {
       name: 'zoom-range',
       icon: 'bi bi-plus-slash-minus'
     },
+    {
+      route: '/alone',
+      name: 'Alone',
+      icon: 'bi bi-hdd-stack',
+    },
   ];
 }
