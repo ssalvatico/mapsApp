@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { MapsRoutingModule } from '../../../maps/maps-routing.module';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 interface MenuItem {
   name: string,
@@ -8,17 +11,22 @@ interface MenuItem {
 
 
 @Component({
-  selector: 'maps-sidemenu',
-  standalone: false,
+  selector: 'sidemenu-alone',
+  standalone: true,
+  imports: [CommonModule ,RouterModule],
   templateUrl: './sidemenu.component.html',
   styles: `
   :host {
     display: block;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
   }
 
 `,
 })
-export class SidemenuComponent {
+export class SidemenuAloneComponent {
 
   public selectedTag:string = 'fullscreen';
 

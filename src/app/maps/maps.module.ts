@@ -6,7 +6,6 @@ import { MapsRoutingModule } from './maps-routing.module';
 import { MarkersPageComponent } from './pages/markers-page/markers-page.component';
 import { MinimapComponent } from './components/minimap/minimap.component';
 import { PropertiesPageComponent } from './pages/properties-page/properties-page.component';
-import { SidemenuComponent } from './components/sidemenu/sidemenu.component';
 import { ZoomRangePageComponent } from './pages/zoom-range-page/zoom-range-page.component';
 import { CounterAloneComponent } from '../alone/components/counter/counter-alone.component';
 
@@ -17,7 +16,6 @@ import { CounterAloneComponent } from '../alone/components/counter/counter-alone
     MarkersPageComponent,
     MinimapComponent,
     PropertiesPageComponent,
-    SidemenuComponent,
     ZoomRangePageComponent,
   ],
   imports: [CommonModule, MapsRoutingModule, CounterAloneComponent],

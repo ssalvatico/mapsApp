@@ -2,6 +2,7 @@ import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { App } from './app.component';
+import { SidemenuAloneComponent } from './alone/components/sidemenu/sidemenu.component';
 
 @NgModule({
   declarations: [
@@ -9,7 +10,8 @@ import { App } from './app.component';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    SidemenuAloneComponent,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
